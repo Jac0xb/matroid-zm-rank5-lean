@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal Sharp Bounds on z_2(M) (r >= 4) and Log-Concavity of Matroid Z-Polynomials in Rank <= 5"
+  description: >-
+    Completely elementary, Hodge-theory-free Lean 4 formalization proving that for every finite
+    matroid M of rank r >= 4, the Z-polynomial coefficients satisfy 0 < z_1(M) < z_2(M) <= C(z_1(M), 2)
+    (sharp in every rank r >= 4 at the Boolean matroid U_{r, r}), and consequently that Z_M(t) is
+    logarithmically concave for every finite matroid of rank r <= 5 (and strictly logarithmically
+    concave for 2 <= r <= 5). Combined with ZmRank6, this establishes that rank 6 is the exact
+    minimum rank at which log-concavity of matroid Z-polynomials fails.
+  authors:
+    - "Jacob (@Jac0xb)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jacob (@Jac0xb)"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C31"]
+
+sources:
+  - title: "Elementary Proof of z_1(M) < z_2(M) <= C(z_1(M), 2) in All Ranks r >= 4 and Exact Rank-6 Minimality for Non-Log-Concavity of Matroid Z-Polynomials"
+    type: "original-proof"
+    relationship: "other"
+    note: "AI-assisted mathematical proof and Lean 4.35.0 formalization under human oversight."
+  - title: "The Kazhdan-Lusztig polynomial of a matroid"
+    authors: ["Ben Elias", "Nicholas Proudfoot", "Max Wakefield"]
+    year: 2016
+    location: "https://arxiv.org/abs/1412.7408"
+    type: "paper"
+    relationship: "background"
+    note: "Adv. Math. 299 (2016), 36-70."
+  - title: "The Z-polynomial of a matroid"
+    authors: ["Nicholas Proudfoot", "Yuan Xu", "Ben Young"]
+    year: 2018
+    location: "https://arxiv.org/abs/1706.05575"
+    type: "paper"
+    relationship: "background"
+    note: "Electron. J. Combin. 25(1) (2018), Paper No. 1.26."
+  - title: "Singular Hodge theory for combinatorial geometries"
+    authors: ["Tom Braden", "June Huh", "Jacob P. Matherne", "Nicholas Proudfoot", "Botong Wang"]
+    location: "https://arxiv.org/abs/2010.06088"
+    type: "paper"
+    relationship: "background"
+    note: "J. Amer. Math. Soc., DOI 10.1090/jams/1083. Established non-strict unimodality of Z_M(t) via singular Hodge theory; the present proof is completely elementary and additionally proves strictness z_1 < z_2 and the sharp upper bound z_2 <= C(z_1, 2)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete end-to-end formalization from the canonical Whitney-Oxley rank axioms (matching
+    ZmRank6 byte-for-byte): lattice of flats, closure operator, Mobius function, characteristic
+    polynomial, Kazhdan-Lusztig polynomial P_M(t), Z-polynomial Z_M(t), palindromicity
+    t^r Z_M(t^{-1}) = Z_M(t), unified Gram positive-definiteness + Hall's Marriage Theorem lemma
+    for rank-3 geometric lattices, universal sharp bounds 0 < z_1(M) < z_2(M) <= C(z_1(M), 2)
+    (r >= 4) with sharpness at Boolean U_{r, r}, calibration on U_{2, 3}, and log-concavity of
+    Z_M(t) for all ranks r <= 5 (strict for 2 <= r <= 5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["AI-assisted (LLM)"]
+      framework: "Automated theorem proving workflow"
+      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  notes: >-
+    Formalized in Lean 4.35.0 with Mathlib (6 Lean solution modules, 2,641L, 0 sorry outside
+    Challenge.lean, 0 native_decide, 0 set_option). Built cleanly via `lake build` (1568 jobs,
+    exit 0, 0 errors, 0 warnings outside Challenge.lean) and independently verified by
+    `lake comparator --paranoid` across all 6 kernels (`Lean paranoid`, `lean4lean` [14,757 decls],
+    `nanoda`, `con-leche` [14,760 decls], `con-ron` [14,760 decls], `Lean default`) with axioms
+    strictly in `{propext, Quot.sound, Classical.choice}`.
+
+fidelity:
+  divergences: >-
+    Definitions of FinMatroid, flats, mu, charPoly, klPoly, and zPoly match ZmRank6/Challenge.lean
+    byte-for-byte. By summing over the interval [botFlat, univ], zPoly defines the lattice-of-flats
+    Z-polynomial Z_{L(M)}(t) = Z_{si(M)}(t), which coincides identically with Proudfoot-Xu-Young
+    (2018) on all loopless matroids (where botFlat = empty) and strengthens universal quantification
+    to all finite matroids.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Jacob (@Jac0xb)"]
+  notes: >-
+    Full Lean v4.35.0 build (1,568 jobs, exit 0, 0 warnings outside Challenge.lean) and 6-kernel
+    `lake comparator --paranoid` accepted (`Your solution is okay!`; lean4lean 14,757 decls,
+    con-leche/con-ron 14,760 decls --verified, strictly [propext, Quot.sound, Classical.choice]).
+alignment:
+  namespace: "ZmRank5"
+  statements:
+    - source: "Calibration on U_{2,3}: Z_{U_{2,3}}(t) = 1 + 3t + t^2"
+      lean: "ZmRank5.zPoly_u23_calibration"
+    - source: "Sharpness at Boolean U_{r,r} (r >= 4): z_1 = r and 2*z_2 = z_1*(z_1 - 1)"
+      lean: "ZmRank5.zPoly_boolean_sharp"
+    - source: "Theorem 1 (r >= 4): 0 < z_1(M) < z_2(M) <= C(z_1(M), 2)"
+      lean: "ZmRank5.zPoly_coeff1_lt_coeff2_le_choose"
+    - source: "Theorem 2 (r <= 5): Z_M(t) has positive coefficients on 0..r, vanishes above r, and is log-concave"
+      lean: "ZmRank5.zPoly_logConcave_of_rank_le_five"
+    - source: "Strict log-concavity of Z_M(t) for ranks 2 <= r <= 5"
+      lean: "ZmRank5.zPoly_strictly_logConcave_of_rank_two_to_five"

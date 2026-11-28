@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZmRank5.zPoly_u23_calibration",
+    "ZmRank5.zPoly_boolean_sharp",
+    "ZmRank5.zPoly_coeff1_lt_coeff2_le_choose",
+    "ZmRank5.zPoly_logConcave_of_rank_le_five",
+    "ZmRank5.zPoly_strictly_logConcave_of_rank_two_to_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
