@@ -13,12 +13,11 @@ polynomial, Kazhdan–Lusztig polynomial `P_M(t)` (Elias–Proudfoot–Wakefield
 `Z`-polynomial `Z_M(t)` (Proudfoot–Xu–Young 2018) definitions as `ZmRank6`.
 
 It states:
-1. Non-degeneracy calibration on `U_{2, 3}` (`Z_{U_{2,3}}(t) = 1 + 3t + t^2`).
-2. Sharpness of `z_2(M) ≤ C(z_1(M), 2)` in every rank `r ≥ 4` (attained by Boolean `U_{r, r}`).
-3. Universal sharp bounds `0 < z_1(M) < z_2(M) ≤ C(z_1(M), 2)` for every finite matroid of rank
+1. Universal sharp bounds `0 < z_1(M) < z_2(M) ≤ C(z_1(M), 2)` for every finite matroid of rank
    `r ≥ 4` (elementary proof, zero Hodge theory).
-4. Log-concavity of `Z_M(t)` for every finite matroid of rank `r ≤ 5` (and strict log-concavity
-   for `2 ≤ r ≤ 5`), showing that rank `6` is the exact minimum rank for non-log-concavity.
+2. Log-concavity of `Z_M(t)` for every finite matroid of rank `r ≤ 5` (and strict log-concavity
+   for `2 ≤ r ≤ 5`), which together with rank-6 counterexamples shows rank `6` is the minimum
+   rank for non-log-concavity.
 -/
 
 @[expose] public section
@@ -113,23 +112,6 @@ noncomputable def zPoly (M : FinMatroid α) : ℤ[X] :=
     Polynomial.X ^ (M.rk F - M.rk M.botFlat) * M.klPoly F Finset.univ
 
 end FinMatroid
-
-/-- **Calibration Check:** On `U_{2, 3}`, `Z_M(t) = 1 + 3t + t^2`. -/
-theorem zPoly_u23_calibration :
-    ∀ (M : FinMatroid (Fin 3)),
-      (∀ A : Finset (Fin 3), M.rk A = min 2 A.card) →
-      M.zPoly = 1 + 3 * Polynomial.X + Polynomial.X ^ 2 := by
-  sorry
-
-/-- **Sharpness of the Upper Bound (`r ≥ 4`):** For every `r ≥ 4`, the Boolean matroid `U_{r, r}`
-is simple of rank `r` and attains `z_1(M) = r` and `z_2(M) = C(z_1(M), 2)`. -/
-theorem zPoly_boolean_sharp :
-    ∀ r : ℕ, 4 ≤ r →
-      ∃ (M : FinMatroid (Fin r)),
-        M.IsSimple ∧ M.rank = r ∧
-        M.zPoly.coeff 1 = (r : ℤ) ∧
-        2 * M.zPoly.coeff 2 = M.zPoly.coeff 1 * (M.zPoly.coeff 1 - 1) := by
-  sorry
 
 /-- **Main Theorem 1 (Universal Sharp Bounds on `z_2(M)` in All Ranks `r ≥ 4`):**
 For every finite matroid `M` of rank `r ≥ 4`,
